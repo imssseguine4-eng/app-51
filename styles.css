@@ -1,0 +1,422 @@
+/* ---
+   Theme: Dark Mode Elegance
+   Font: Poppins
+   Primary Color: #4299e1 (Vibrant Blue)
+   Accent Color: #e2e8f0 (Light Gray for text)
+   Background Color: #1a202c (Very Dark Blue/Gray)
+   Card Background: #2d3748 (Slightly Lighter Dark Blue/Gray)
+   --- */
+
+/* --- Google Font Import --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+/* --- Base & Reset --- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.7;
+    color: #e2e8f0;
+    background-color: #1a202c;
+    font-size: 16px;
+}
+
+/* --- Typography --- */
+h1, h2, h3, h4, h5, h6 {
+    line-height: 1.3;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+h1 { font-size: 2.75rem; }
+h2 { font-size: 2.25rem; }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.25rem; }
+p { margin-bottom: 1.25rem; }
+
+a {
+    color: #4299e1;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #63b3ed;
+    text-decoration: underline;
+}
+
+ul, ol {
+    margin-bottom: 1.25rem;
+    padding-left: 1.5rem;
+}
+
+/* --- Layout & Container --- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem;
+}
+
+.site-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.main-content-area {
+    flex: 1;
+}
+
+.grid-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+}
+
+@media (min-width: 992px) {
+    .grid-layout {
+        grid-template-columns: 3fr 1fr;
+    }
+}
+
+/* --- Header & Navigation --- */
+.site-header {
+    background-color: rgba(45, 55, 72, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 1.5rem 0;
+    border-bottom: 1px solid #4a5568;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.site-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.site-title a {
+    color: inherit;
+}
+
+.site-title a:hover {
+    text-decoration: none;
+    color: #63b3ed;
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+}
+
+.main-nav a {
+    font-weight: 600;
+    color: #cbd5e0;
+    padding-bottom: 0.5rem;
+    position: relative;
+}
+
+.main-nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background-color: #4299e1;
+    transition: width 0.3s ease;
+}
+
+.main-nav a:hover, .main-nav a:focus {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.main-nav a:hover::after {
+    width: 100%;
+}
+
+/* --- Main Content & Articles --- */
+.page-intro {
+    padding: 3rem 1.5rem;
+    text-align: center;
+    background-color: #2d3748;
+    border-radius: 8px;
+    margin-bottom: 3rem;
+    border: 1px solid #4a5568;
+}
+
+.page-intro h1 {
+    margin-bottom: 1rem;
+}
+
+.page-intro p {
+    max-width: 750px;
+    margin: 0 auto;
+    color: #a0aec0;
+    font-size: 1.125rem;
+}
+
+.articles-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+@media (min-width: 768px) {
+    .articles-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1200px) {
+    .articles-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.article-card {
+    background-color: #2d3748;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #4a5568;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.article-card:hover {
+    transform: translateY(-8px);
+    border-color: #4299e1;
+}
+
+.card-content {
+    padding: 1.75rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-content h3 {
+    margin-top: 0;
+    line-height: 1.4;
+}
+
+.card-content h3 a {
+    color: #ffffff;
+}
+.card-content h3 a:hover {
+    color: #63b3ed;
+    text-decoration: none;
+}
+
+.card-content p {
+    color: #a0aec0;
+    flex-grow: 1;
+}
+
+.btn {
+    display: inline-block;
+    background-color: #4299e1;
+    color: #ffffff;
+    padding: 0.75rem 1.75rem;
+    border-radius: 6px;
+    font-weight: 600;
+    text-align: center;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.btn:hover {
+    background-color: #2b6cb0;
+    color: #ffffff;
+    text-decoration: none;
+    transform: translateY(-2px);
+}
+
+/* Article Page Specifics */
+.article-full {
+    background: #2d3748;
+    padding: 2.5rem;
+    border-radius: 8px;
+    border: 1px solid #4a5568;
+}
+
+.article-header {
+    border-bottom: 1px solid #4a5568;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+}
+
+.article-meta {
+    color: #a0aec0;
+    font-size: 0.9rem;
+    margin-top: 1rem;
+}
+
+.article-content h2 {
+    margin-top: 2.5rem;
+    border-bottom: 2px solid #4a5568;
+    padding-bottom: 0.5rem;
+}
+
+.article-content h3 {
+    margin-top: 2rem;
+    color: #cbd5e0;
+}
+
+.cta-section {
+    background-color: #1a202c;
+    border: 1px solid #4a5568;
+    padding: 2.5rem;
+    border-radius: 8px;
+    margin-top: 3rem;
+    text-align: center;
+}
+
+.cta-section h3 {
+    margin-top: 0;
+}
+
+/* --- Sidebar --- */
+.sidebar-widget {
+    background-color: #2d3748;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    border: 1px solid #4a5568;
+}
+
+.sidebar-widget h4 {
+    border-bottom: 2px solid #4a5568;
+    padding-bottom: 0.75rem;
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+.sidebar-widget ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar-widget ul li {
+    margin-bottom: 0.75rem;
+}
+
+.sidebar-widget ul li a {
+    color: #cbd5e0;
+    font-weight: 600;
+}
+
+.sidebar-widget ul li a:hover {
+    color: #63b3ed;
+}
+
+.sidebar-widget p {
+    color: #a0aec0;
+}
+
+/* --- Footer --- */
+.site-footer {
+    background-color: #2d3748;
+    color: #a0aec0;
+    padding: 3rem 0;
+    margin-top: 3rem;
+    border-top: 1px solid #4a5568;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    text-align: center;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.footer-links a {
+    color: #e2e8f0;
+    font-weight: 600;
+}
+
+.footer-links a:hover {
+    color: #ffffff;
+}
+
+/* --- Contact Page & Offers Page --- */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.contact-form label {
+    font-weight: 600;
+    color: #cbd5e0;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1px solid #4a5568;
+    border-radius: 6px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    background-color: #1a202c;
+    color: #e2e8f0;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: #4299e1;
+    box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.3);
+}
+
+.contact-form textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.contact-info p {
+    margin-bottom: 0.5rem;
+    color: #cbd5e0;
+}
+
+.offers-list h2 {
+    margin-top: 2rem;
+    border-bottom: 2px solid #4a5568;
+    padding-bottom: 0.5rem;
+}
+.offers-list ul {
+    list-style-type: square;
+}
